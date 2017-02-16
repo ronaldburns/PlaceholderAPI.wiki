@@ -31,7 +31,7 @@ I love being able to code plugins on Sponge for you! But it takes a lot of time 
 ###Server Owners
 Just drop this plugin into your mods folder and enable any default expansions you want to use in the config file.
 ###Developers
-View tutorials on how to use the API **[here]()**
+View tutorials on how to use the API **[here]()**.
 
 If you're looking to contribute, the source code is available on [GitHub](https://github.com/rojo8399/PlaceholderAPI) and I'll accept most pull requests.
 

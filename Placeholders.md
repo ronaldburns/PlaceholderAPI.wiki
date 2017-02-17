@@ -25,6 +25,7 @@
     %rank_perm_{permission}% - Check to see whether the rank has the permission.
 ####JavaScript
     %javascript_{script}% - Execute a js script and print the returned value. (Note: supports Text)
+(See **[here](https://github.com/rojo8399/PlaceholderAPI/wiki/JavaScript-placeholders)** for how to make scripts)
 ####Time
     %time% - Get the current date and time, formatted as specified in the config.
 ####Economy

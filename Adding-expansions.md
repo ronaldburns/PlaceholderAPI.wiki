@@ -3,7 +3,7 @@ There are two primary ways to add an expansion to PlaceholderAPI. Because Placeh
 @Plugin(name = "Example", id = "example", version = "1.0", dependencies = { @Dependency(id = "placeholderapi") })
 public class Example {
 
-	PlaceholderService s;
+	PlaceholderService s; // Make sure you add PlaceholderAPI to your gradle/maven dependencies
 
 	@Listener
 	public void onStart(GameStartingServerEvent e) {

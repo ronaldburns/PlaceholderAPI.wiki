@@ -1,4 +1,4 @@
-Commands in this plugin are useful for debugging issues and testing expressions, rather than commands that should be used by players.
+Commands in this plugin are useful for debugging issues and testing expressions rather than commands that should be used by players.
 ####Commands
     /papi - View plugin information
     /papi list - List all registered placeholders

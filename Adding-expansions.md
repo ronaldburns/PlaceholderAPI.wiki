@@ -7,9 +7,10 @@ public class Example {
 
 	@Listener
 	public void onStart(GameStartingServerEvent e) {
-        // I use provideUnchecked but it is recommended to use provide instead.
+        // I use provideUnchecked but it is recommended to use provide instead, unless you can guarantee the existence of the service
 		s = Sponge.getServiceManager().provideUnchecked(PlaceholderService.class);
 		// Using the functional registration is not as recommended because it is not as powerful.
+        // Register returns a boolean indicating whether the registration was successful.
 		s.registerPlaceholder(this, this::parse); //registers with token "example"
         s.registerPlaceholder(this, new ExamplePlaceholder()); //registers with provided token
 	}
@@ -87,7 +88,7 @@ public class Example implements ConfigurableExpansion {
 	}
 
 	@Override
-	public List<String> getSupportedTokens() {
+	public List<String> getSupportedTokens() { // "" and null are functionally equivalent in showing %id%
 		return Arrays.asList("");
 	}
 

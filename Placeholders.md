@@ -7,6 +7,8 @@
     %player_prefix% - Get the player's prefix.
     %player_suffix% - Get the player's suffix.
     %player_world% - Get the name of the world the player is in.
+    %player_option_{option}% - View a player's option (Like %rank_option_{option}%)
+    %player_perm_{permission}% - Check to see a player's permission status (Like %rank_perm_{permission}%)
 ####Server
     %server_online% - Get the current number of players on the server.
     %server_max_players% - Get the maximum number of players that can join the server.
@@ -16,6 +18,7 @@
     %server_ram_total% - Get the total amount of RAM the server has currently allocated.
     %server_ram_max% - Get the maximum amount of RAM the server can allocate.
     %server_cores% - Get the available processor cores.
+    %server_unique_players% - Get the number of unique players on the server
 ####Rank
     %rank% - Get the name of the rank.
     %rank_name% - Get the name of the rank.

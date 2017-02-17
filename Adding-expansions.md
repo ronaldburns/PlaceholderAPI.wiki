@@ -53,3 +53,55 @@ public class Example {
 	}
 }
 ```
+
+There is also an interface you can implement, called `ConfigurableExpansion`, that allows you to load data from the configuration file for PlaceholderAPI. If there is no data in the configuration file for your expansion, default values will be saved into the config file.
+```java
+//ConfigSerializable annotation is optional but recommended
+public class Example implements ConfigurableExpansion {
+
+	@Setting
+	public boolean enabled = false; // Settings are populated like a normal config class
+	@Setting
+	public String prefix = "Hello ";
+	@Setting
+	public String suffix = "!";
+
+	@Override
+	public boolean canRegister() { // This is called after the settings are populated
+		return enabled;
+	}
+
+	@Override
+	public String getIdentifier() { // The identifier the expansion registers is NOT configurable
+		return "example";
+	}
+
+	@Override
+	public String getAuthor() {
+		return "Wundero";
+	}
+
+	@Override
+	public String getVersion() {
+		return "1.0";
+	}
+
+	@Override
+	public List<String> getSupportedTokens() {
+		return Arrays.asList("");
+	}
+
+	@Override
+	public Text onPlaceholderRequest(Player player, Optional<String> token, Function<String, Text> textParser) {
+		return textParser.apply(prefix + player.getName() + suffix); // You can use the settings like normal
+	}
+
+	public static TypeToken<Example> type = TypeToken.of(Example.class);
+
+	@Override
+	public TypeToken<Example> getToken() {
+		return type;
+	}
+
+}
+```

@@ -11,7 +11,7 @@ var main = function() {
 
 main();
 ```
-This will return "Hello, <name>" when called.
+This will return "Hello, \<name\>" when called.
 
 #### Available objects provided to the script:
     player - the Player object that the placeholder is parsing for
@@ -32,6 +32,6 @@ var main = function() {
 
 main();
 ```
-When provided %javascript_<script>_Hi!%, the output is "Hello, <name>! There are <online> players online! Hi!"
+When provided %javascript_\<script\>_Hi!%, the output is "Hello, \<name\>! There are \<online\> players online! Hi!"
 
 ## TODO more info on JS in java w/ Nashorn (for Text specifically)

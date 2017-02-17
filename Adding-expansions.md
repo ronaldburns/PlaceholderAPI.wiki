@@ -6,7 +6,7 @@ public class Example {
 	PlaceholderService s;
 
 	@Listener
-	public void onstart(GameStartingServerEvent e) {
+	public void onStart(GameStartingServerEvent e) {
         // I use provideUnchecked but it is recommended to use provide instead.
 		s = Sponge.getServiceManager().provideUnchecked(PlaceholderService.class);
 		// Using the functional registration is not as recommended because it is not as powerful.

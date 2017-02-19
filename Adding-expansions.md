@@ -47,9 +47,9 @@ public class Example {
 		}
 
 		@Override
-		public Text onPlaceholderRequest(Player player, Optional<String> token, Function<String, Text> parser) {
+		public Text onPlaceholderRequest(Player player, Optional<String> token) {
 			// parser will take a string and return a text - this will usually be either a TextSerializer or Text#of(...);
-			return parser.apply("Super Player: " + player.getName());
+			return Text.of("Super Player: " + player.getName());
 		}
 	}
 }
@@ -93,8 +93,8 @@ public class Example implements ConfigurableExpansion {
 	}
 
 	@Override
-	public Text onPlaceholderRequest(Player player, Optional<String> token, Function<String, Text> textParser) {
-		return textParser.apply(prefix + player.getName() + suffix); // You can use the settings like normal
+	public Text onPlaceholderRequest(Player player, Optional<String> token) {
+		return TextSerializers.FORMATTING_CODE.deserialize(prefix + player.getName() + suffix); // You can use the settings like normal
 	}
 
 	public static TypeToken<Example> type = TypeToken.of(Example.class);

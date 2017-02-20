@@ -1,14 +1,8 @@
-# PlaceholderAPI [![forthebadge](http://forthebadge.com/images/badges/made-with-crayons.svg)](http://forthebadge.com)
+# PlaceholderAPI [![Build Status](https://travis-ci.org/rojo8399/PlaceholderAPI.svg?branch=master)](https://travis-ci.org/rojo8399/PlaceholderAPI) 
 
 If you were sent here from another plugin, simply download this plugin and install it in your mods folder. After the first start of this plugin, you will need to enable the default expansions in the config file to be able to use those placeholders. Example if you want Player placeholders, open the config and set <code>Player</code> to <code>True</code>. Now you can use %player_name% as a placeholder. This same method applies for every available expansion.
 
 **There is a chance that a plugin may update and cause one of the internal placeholder hooks to break. If this happens, please report the issue immediately so we can update the placeholder hook to the latest version of the plugin that broke.**
-
-----------
-
-##Donations
-I love being able to code plugins on Sponge for you! But it takes a lot of time and effort. If you run a profitable server off one of my plugins, please feel free to share the love!
-[Donate Here](http://paypal.me/rojo8399)
 
 ----------
 

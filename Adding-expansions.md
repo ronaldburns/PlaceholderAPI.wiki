@@ -12,7 +12,7 @@ public class Example {
 		// Using the functional registration is not as recommended because it is not as powerful.
         // Register returns a boolean indicating whether the registration was successful.
 		s.registerPlaceholder(this, this::parse); //registers with token "example"
-        s.registerPlaceholder(this, new ExamplePlaceholder()); //registers with provided token
+        s.registerPlaceholder(new ExamplePlaceholder()); //registers with provided token
 	}
 
 	public Text parse(Player player, Optional<String> token) {

@@ -20,7 +20,7 @@ var pName = player.getName(); //Java type provided
 var out = "Hello, " + pName + "!";
 var online = server.getOnlinePlayers().size();
 out = out + " There are " + online + " players online!";
-out = out + (args!=null && args.length > 0 ? " "+args[0] : "");
+out = out + (args != null && args.length > 0 ? " " + args[0] : "");
 ```
 When provided %javascript_\<script\>_Hi!%, the output is "Hello, \<name\>! There are \<online\> players online! Hi!"
 
@@ -37,4 +37,4 @@ var main = function() {
 main();
 ```
 
-You can use this style of importing for other parts of the SpongeAPI. NOTE: Sub-packages are not automatically imported, so they must be included in the importer.
+You can use this style of importing for other parts of the SpongeAPI. **NOTE**: Sub-packages are not automatically imported, so they must be included in the importer.

@@ -31,7 +31,7 @@
 (See **[here](https://github.com/rojo8399/PlaceholderAPI/wiki/JavaScript-placeholders)** for how to make scripts)
 ####Time
     %time% - Get the current date and time, formatted as specified in the config.
-####Economy
+####Economy - Requires a valid economy plugin to work.
     %economy_balance_<currency>% - Get the balance of the player. (e.g. "1234.56")
     %economy_balformat_<currency>% - Get the balance of the player and format it. (e.g. "$1,234.56")
     %economy_display_<currency>% - Get the singular display name for the currency. (e.g. "Dollar")

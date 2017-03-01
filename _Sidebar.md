@@ -1,4 +1,4 @@
-## **PAGES**
+## **Pages**
 
 ### **[\> Home](https://github.com/rojo8399/PlaceholderAPI/wiki/)**
 

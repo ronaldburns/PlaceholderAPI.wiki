@@ -31,7 +31,8 @@ var main = function() {
     var imports = new JavaImporter(org.spongepowered.api.text, org.spongepowered.api.text.action, org.spongepowered.api.text.format)
     with(imports) {
         var name = service.apply("%player_displayname%");
-        var out = Text.of(TextColors.GREEN, "Hello! ", TextActions.showText(Text.of(TextColors.AQUA, "Click me, ", name, TextColors.AQUA, "!")), TextActions.runCommand("I clicked the message!"), TextColors.AQUA, "[Click]");
+        var out = Text.of(TextColors.GREEN, "Hello! ", TextActions.showText(Text.of(TextColors.AQUA, "Click me, ", name,
+ TextColors.AQUA, "!")), TextActions.runCommand("I clicked the message!"), TextColors.AQUA, "[Click]");
         return out;
     }
 }

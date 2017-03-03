@@ -13,6 +13,7 @@ This will return "Hello, \<name\>!" when called.
     player - the Player object that the placeholder is parsing for
     server - the Server the plugin is running on
     args - a string array that holds all tokens provided to the variable.
+    service - a function that takes in a string and parses it for placeholders. JavaScript placeholders are excluded.
 
 Example using all provided objects:
 ```javascript
@@ -29,7 +30,8 @@ To create a Text object, you can use `JavaImporter` and import SpongeAPI package
 var main = function() {
     var imports = new JavaImporter(org.spongepowered.api.text, org.spongepowered.api.text.action, org.spongepowered.api.text.format)
     with(imports) {
-        var out = Text.of(TextColors.GREEN, "Hello! ", TextActions.showText(Text.of("Click me!")), TextActions.runCommand("I clicked the message!"), TextColors.AQUA, "[Click]");
+        var name = service.apply("%player_displayname%");
+        var out = Text.of(TextColors.GREEN, "Hello! ", TextActions.showText(Text.of(TextColors.AQUA, "Click me, ", name, TextColors.AQUA, "!")), TextActions.runCommand("I clicked the message!"), TextColors.AQUA, "[Click]");
         return out;
     }
 }

@@ -1,7 +1,7 @@
 ### How to add JavaScript placeholders:
 To add a script to the plugin, navigate to the `config/placeholderapi/javascript` folder, then add your scripts there. Scripts will be loaded so long as the file ends with the .js file extension. 
 ### How to make a JavaScript placeholder:
-PlaceholderAPI will parse JavaScript using the **[Nashorn](https://en.wikipedia.org/wiki/Nashorn_(JavaScript_engine))** JavaScript engine. Because the plugin loads off of Sponge, all SpongeAPI classes are available for use: for example, you can create a simple function such as this:
+PlaceholderAPI will parse JavaScript using the **[Nashorn](https://en.wikipedia.org/wiki/Nashorn_(JavaScript_engine))** JavaScript engine. Because the plugin loads off of Sponge, all SpongeAPI classes are available for use. For example, you can create a simple function such as this:
 ```javascript
 var pName = player.getName(); //Java type player works
 var out = "Hello, "+pName;

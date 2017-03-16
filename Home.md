@@ -30,4 +30,4 @@ If you're looking to contribute, the source code is available **[here](https://g
 ----------
 
 ## BUGS
-If you find any bugs or would like to suggest features, please create an issue **[here](https://github.com/rojo8399/PlaceholderAPI/issues)**
+If you find any bugs or would like to suggest features, please create an issue **[here](https://github.com/rojo8399/PlaceholderAPI/issues)**.

@@ -7,4 +7,4 @@ Commands in this plugin are useful for debugging issues and testing expressions 
 
 ----------
 #### Permissions
-    placeholderapi.admin - Ability to use the Admin commands
+    placeholderapi.admin - Ability to use the list, info and parse commands.

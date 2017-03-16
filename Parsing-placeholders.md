@@ -16,6 +16,8 @@ This is the first major way to parse for placeholders. The service will consume 
 
 ### Replace placeholders in a `TextTemplate`
 This is the second way to replace placeholders. This will populate the `TextTemplate` arguments and then apply them. Because `TextTemplate` already supports open/close args, you must specify them in the provided template. For the same reason, regular expression parsing is not needed due to the nature of `TextTemplate`s.
+#### Optional arguments:
+- Arguments - This allows you to provide your own arguments to the `TextTemplate`. PlaceholderAPI will use the provided arguments over its own arguments when building the template into a `Text`.
 
 ### Legacy placeholder replacing
 This is the third and least powerful method to replace placeholders. Because it returns a string, there is no support for text actions. 

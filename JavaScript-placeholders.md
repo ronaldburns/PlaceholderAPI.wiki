@@ -30,7 +30,8 @@ To create a Text object, you can use `JavaImporter` and import SpongeAPI package
 var main = function() {
     var imports = new JavaImporter(org.spongepowered.api.text, org.spongepowered.api.text.action, org.spongepowered.api.text.format)
     with(imports) {
-        var name = service.get("%player_displayname%"); // Returns a 'Text' object
+        var name = service.get("%player_displayname%", "(%)([^ %]+)(%)"); // Returns a 'Text' object - the second parameter is a Regular Expression pattern for parsing the placeholders.
+        // NOTE: JavaScript placeholders cannot be parsed with service.get(...).
         var out = Text.of(TextColors.GREEN, "Hello! ", TextActions.showText(Text.of(TextColors.AQUA, "Click me, ", name,
                           TextColors.AQUA, "!")), TextActions.runCommand("I clicked the message!"), TextColors.AQUA, "[Click]");
         return out;

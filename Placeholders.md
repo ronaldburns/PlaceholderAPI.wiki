@@ -4,6 +4,7 @@
     %player% - Get the player's name.
     %player_name% - Get the player's name.
     %player_displayname% - Get the player's display name.
+    %player_ping% - Get the player's latency.
     %player_prefix% - Get the player's prefix.
     %player_suffix% - Get the player's suffix.
     %player_world% - Get the name of the world the player is in.

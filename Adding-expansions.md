@@ -1,5 +1,5 @@
 There are two primary ways to add an expansion to PlaceholderAPI. Because PlaceholderAPI provides a service, `PlaceholderService`, it is fairly simple to add placeholders.
-```java
+```Java
 @Plugin(name = "Example", id = "example", version = "1.0", dependencies = { @Dependency(id = "placeholderapi") })
 public class Example {
 

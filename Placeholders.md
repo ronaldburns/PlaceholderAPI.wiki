@@ -10,6 +10,17 @@
     %player_world% - Get the name of the world the player is in.
     %player_option_{option}% - View a player's option (Like %rank_option_{option}%)
     %player_perm_{permission}% - Check to see a player's permission status (Like %rank_perm_{permission}%)
+    %player_language% - Get the player's chosen language.
+    %player_flying% - Whether the player is flying.
+    %player_health% - Get the player's health (rounded).
+    %player_max_health% - Get the player's maximum health (rounded).
+    %player_saturation% - Get the player's saturation level (rounded).
+    %player_food% - Get the player's food level.
+    %player_gamemode% - Get the player's current game mode.
+    %player_x% - Get the player's x position.
+    %player_y% - Get the player's y position.
+    %player_z% - Get the player's z position.
+    %player_direction% - Get the player's cardinal direction (North, Southeast, etc.)
 #### Server
     %server_online% - Get the current number of players on the server.
     %server_max_players% - Get the maximum number of players that can join the server.

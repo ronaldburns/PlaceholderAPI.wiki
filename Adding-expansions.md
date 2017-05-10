@@ -54,8 +54,11 @@ public class Example {
     }
 }
 ```
+### Extra interfaces
+There are several extra interfaces implementable that allow you to use extended capabilities in PlaceholderAPI.
 
-There is also an interface you can implement, called `ConfigurableExpansion`, that allows you to load data from the configuration file for PlaceholderAPI. If there is no data in the configuration file for your expansion, default values will be saved into the config file.
+#### `ConfigurableExpansion`
+One of these interfaces is called `ConfigurableExpansion`, and it allows you to load data from the configuration file for PlaceholderAPI. If there is no data in the configuration file for your expansion, default values will be saved into the config file.
 ```java
 //ConfigSerializable annotation is optional but recommended
 public class Example implements ConfigurableExpansion {
@@ -103,5 +106,25 @@ public class Example implements ConfigurableExpansion {
     public TypeToken<Example> getToken() {
 	return type;
     }
+}
+```
+#### `ListeningExpansion`
+`ListeningExpansion` is an interface that will register listening methods when registered. This allows simple plugins to let PlaceholderAPI handle listener registration, standalone placeholders to work with listeners, and provides a convenience for plugins. This interface asks for only one extra method to be implemented, and it looks like this:
+```java
+@Override
+public Optional<Object> getPlugin() {
+    // Here you can decide whether to return your plugin or nothing.
+    // If the optional is empty, PlaceholderAPI will use itself as the plugin.
+    ...
+}
+```
+#### `ReloadableExpansion`
+This interface allows developers to be notified of when their placeholder is being reloaded by PlaceholderAPI. Reloads can happen when a player is refreshing the placeholder or if an internal function decides it should be reloaded. This interface is really only useful if you plan to have data that doesn't get automatically updated by the game and is NOT in a configuration file (use `ConfigurableExpansion` for that, it will automatically reload data from file for you), such as Database caches or other files. It, like the other interfaces, only specifies one additional method to `Expansion`, and that is:
+```java
+@Override
+public boolean reload() {
+    // Do whatever you want. The returned boolean should be whether your reload was successful.
+    // Note that if this method returns false, the placeholder will not be re-registered into PlaceholderAPI and will no longer work.
+    ...
 }
 ```

@@ -4,6 +4,7 @@ Commands in this plugin are useful for debugging issues and testing expressions 
     /papi list - List all registered placeholders
     /papi info {placeholder} - View more information about a placeholder
     /papi parse {player} {placeholder} - View the result of a placeholder on a player
+    /papi reload [placeholder] - Reload a placeholder or, if not specified, the plugin.
 
 ----------
 #### Permissions

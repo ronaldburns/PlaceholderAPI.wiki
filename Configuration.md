@@ -2,7 +2,9 @@ PlaceholderAPI comes with a configuration file that allows you to enable/disable
 ```
 expansions {
     player = true
-    server = true
+    server {
+        enabled = true
+    }
     sound = false
     rank = false
     economy = false
@@ -10,6 +12,9 @@ expansions {
     time {
         enabled = false
         format = "uuuu MMM dd HH:mm:ss"
+    }
+    statistic {
+        enabled = true
     }
 }
 ```

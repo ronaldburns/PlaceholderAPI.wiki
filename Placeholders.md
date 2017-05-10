@@ -4,6 +4,7 @@
     %player% - Get the player's name.
     %player_name% - Get the player's name.
     %player_displayname% - Get the player's display name.
+    %player_uuid% - Display the player's unique universal ID (UUID).
     %player_ping% - Get the player's latency.
     %player_prefix% - Get the player's prefix.
     %player_suffix% - Get the player's suffix.
@@ -11,6 +12,7 @@
     %player_option_{option}% - View a player's option (Like %rank_option_{option}%)
     %player_perm_{permission}% - Check to see a player's permission status (Like %rank_perm_{permission}%)
     %player_language% - Get the player's chosen language.
+    %player_can_fly% - Whether the player has fly mode enabled.
     %player_flying% - Whether the player is flying.
     %player_health% - Get the player's health (rounded).
     %player_max_health% - Get the player's maximum health (rounded).
@@ -21,6 +23,26 @@
     %player_y% - Get the player's y position.
     %player_z% - Get the player's z position.
     %player_direction% - Get the player's cardinal direction (North, Southeast, etc.)
+    %player_exp% - The player's current exp on their level.
+    %player_exp_total% - The player's total exp.
+    %player_exp_to_next% - The amount of exp the player needs to level up.
+    %player_level% - The player's exp level.
+    %player_first_join% - When the player first joined the server. (Note: if you use date formatting with the time placeholder, this will take that format)
+    %player_fly_speed% - The player's flight speed. (This tends to be a strange number)
+    %player_walk_speed% - The player's walking speed. (As with flight speed, this is a strange number)
+    %player_max_air% - The maximum amount of air the player has underwater.
+    %player_remaining_air% - The amount of air the player has left underwater.
+    %player_item_in_main_hand% - The item in the player's main hand. This will show the item's details if hovered over by mouse.
+    %player_item_in_off_hand% - The item in the player's offhand. This will show item details as well.
+    %player_time_played% - This will show the total time played in the highest unit, up to days, possible. Example: 1 h 13 m 56.45 s.
+    %player_time_played_ticks% - This will show the total time played in ticks.
+    %player_time_played_seconds% - This will show the total time played in seconds.
+    %player_time_played_minutes% - This will show the total time played in minutes.
+    %player_time_played_hours% - This will show the total time played in hours.
+    %player_time_played_days% - This will show the total time played in days.
+#### Statistic
+    %statistic_<statistic>% - Show the player's statistic under that id.
+(See **[here](https://github.com/rojo8399/PlaceholderAPI/wiki/Statistics)** for examples with statistics)
 #### Server
     %server_online% - Get the current number of players on the server.
     %server_max_players% - Get the maximum number of players that can join the server.
@@ -31,6 +53,7 @@
     %server_ram_max% - Get the maximum amount of RAM the server can allocate.
     %server_cores% - Get the available processor cores.
     %server_unique_players% - Get the number of unique players on the server
+    %server_tps% - Get the server's ticks per second.
 #### Rank
     %rank% - Get the name of the rank.
     %rank_name% - Get the name of the rank.
@@ -39,7 +62,7 @@
     %rank_option_{option}% - Get the current value for the option.
     %rank_perm_{permission}% - Check to see whether the rank has the permission.
 #### JavaScript
-    %javascript_{script}% - Execute a js script and print the returned value.
+    %javascript_{script}% - Execute a javascript script and print the returned value.
 (See **[here](https://github.com/rojo8399/PlaceholderAPI/wiki/JavaScript-placeholders)** for how to make scripts)
 #### Time
     %time% - Get the current date and time, formatted as specified in the config.

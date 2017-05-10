@@ -42,3 +42,5 @@ main();
 ```
 
 You can use this style of importing for other parts of the SpongeAPI. **NOTE**: Sub-packages are not automatically imported, so they must be included in the importer.
+
+TODO: Document service.value(...)

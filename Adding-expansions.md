@@ -47,9 +47,9 @@ public class Example {
 	}
 
 	@Override
-	public Text onPlaceholderRequest(Player player, Optional<String> token) {
-	    // parser will take a string and return a text - this will usually be either a TextSerializer or Text#of(...);
-            return Text.of("Super Player: " + player.getName());
+	public Object onValueRequest(Player player, Optional<String> token) {
+            // Strings returned here, when placed into texts, will be parsed for &x colour codes
+            return "Super Player: " + player.getName();
 	}
     }
 }
@@ -61,6 +61,7 @@ There are several extra interfaces implementable that allow you to use extended 
 One of these interfaces is called `ConfigurableExpansion`, and it allows you to load data from the configuration file for PlaceholderAPI. If there is no data in the configuration file for your expansion, default values will be saved into the config file.
 ```java
 //ConfigSerializable annotation is optional but recommended
+@ConfigSerializable
 public class Example implements ConfigurableExpansion {
 
     @Setting
@@ -96,8 +97,8 @@ public class Example implements ConfigurableExpansion {
     }
 
     @Override
-    public Text onPlaceholderRequest(Player player, Optional<String> token) {
-	return TextSerializers.FORMATTING_CODE.deserialize(prefix + player.getName() + suffix); // You can use the settings like normal
+    public Object onValueRequest(Player player, Optional<String> token) {
+	return prefix + player.getName() + suffix; // You can use the settings like normal
     }
 
     public static TypeToken<Example> type = TypeToken.of(Example.class);
@@ -115,6 +116,7 @@ public class Example implements ConfigurableExpansion {
 public Optional<Object> getPlugin() {
     // Here you can decide whether to return your plugin or nothing.
     // If the optional is empty, PlaceholderAPI will use itself as the plugin.
+    // If the object returned is not a proper plugin, an IllegalArgumentException will be thrown when registered.
     ...
 }
 ```
@@ -124,7 +126,7 @@ This interface allows developers to be notified of when their placeholder is bei
 @Override
 public boolean reload() {
     // Do whatever you want. The returned boolean should be whether your reload was successful.
-    // Note that if this method returns false, the placeholder will not be re-registered into PlaceholderAPI and will no longer work.
+    // Note that if this method returns false, the placeholder will not be re-registered into PlaceholderAPI and will no longer work, even if PlaceholderAPI is reloaded again.
     ...
 }
 ```

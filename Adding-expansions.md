@@ -37,8 +37,8 @@ public class Example {
 	}
  
 	@Override
-	public List<String> getSupportedTokens() { // Empty list will just not show, whereas null means %id%
-    	    return Arrays.asList((String) null);
+	public List<String> getSupportedTokens() { // Null string will display %placeholder%
+    	    return Arrays.asList((String) null); // This list can be null or empty if you have no tokens
 	}
 
 	@Override

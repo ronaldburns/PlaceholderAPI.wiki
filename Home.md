@@ -21,7 +21,7 @@ If you were sent here from another plugin, simply download this plugin and insta
 
 ## USAGE
 ### Server Owners
-Just drop this plugin into your mods folder and enable any default expansions you want to use in the config file.
+Just drop this plugin into your mods folder and you are good to go.
 ### Developers
 View tutorials on how to use the API **[here](https://github.com/rojo8399/PlaceholderAPI/wiki/Developers/)**.
 

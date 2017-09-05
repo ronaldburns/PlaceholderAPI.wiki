@@ -10,6 +10,3 @@
 
 
 ### **[\> Commands](https://github.com/rojo8399/PlaceholderAPI/wiki/Commands-and-Permissions)**
-
-
-### **[\> Config](https://github.com/rojo8399/PlaceholderAPI/wiki/Configuration)**

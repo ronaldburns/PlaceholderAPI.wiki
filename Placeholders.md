@@ -40,6 +40,12 @@
     %player_time_played_minutes% - This will show the total time played in minutes.
     %player_time_played_hours% - This will show the total time played in hours.
     %player_time_played_days% - This will show the total time played in days.
+    %rel_player_distance% - Get the distance between the source and the observer.
+    %rel_player_distance_x% - Get the difference in x value between the source and observer.
+    %rel_player_distance_y% - Get the difference in x value between the source and observer.
+    %rel_player_distance_z% - Get the difference in x value between the source and observer.
+    %rel_player_visible% - This will show whether the observer can see the source.
+    %rel_player_audible% - This will show whether the observer can see the source's chat messages.
 #### Statistic
     %statistic_<statistic>% - Show the player's statistic under that id.
 (See **[here](https://github.com/rojo8399/PlaceholderAPI/wiki/Statistics)** for examples with statistics)
@@ -54,6 +60,9 @@
     %server_cores% - Get the available processor cores.
     %server_unique_players% - Get the number of unique players on the server
     %server_tps% - Get the server's ticks per second.
+    %server_uptime% - Get the uptime as a percentage.
+    %server_uptime_percent% - Get the uptime as a percentage (same as %server_uptime%).
+    %server_uptime_total% - Get the total time the server has been online.
 #### Rank
     %rank% - Get the name of the rank.
     %rank_name% - Get the name of the rank.
@@ -61,17 +70,21 @@
     %rank_suffix% - Get the rank's suffix. Shorthand for %rank_option_suffix%.
     %rank_option_{option}% - Get the current value for the option.
     %rank_perm_{permission}% - Check to see whether the rank has the permission.
+    %rel_rank_greater_than% - Return whether the observer's rank is a parent of the source's.
+    %rel_rank_less_than% - Return whether the source's rank is a parent of the observer's.
 #### JavaScript
     %javascript_{script}% - Execute a javascript script and print the returned value.
 (See **[here](https://github.com/rojo8399/PlaceholderAPI/wiki/JavaScript-placeholders)** for how to make scripts)
 #### Time
     %time% - Get the current date and time, formatted as specified in the config.
 #### Economy - Requires a valid economy plugin to work.
-    %economy_balance_<currency>% - Get the balance of the player. (e.g. "1234.56")
-    %economy_balformat_<currency>% - Get the balance of the player and format it. (e.g. "$1,234.56")
-    %economy_display_<currency>% - Get the singular display name for the currency. (e.g. "Dollar")
-    %economy_pluraldisplay_<currency>% - Get the plural display name for the currency. (e.g. "Dollars")
-    %economy_symbol_<currency>% - Gets the symbol for the currency. (e.g. "$")
-(\<currency\> is optional, will use default currency if not specified.)
+    %economy_baltop_<number>_[currency]% - Get the top <number> of players, ranked by balance, on the server.
+    %economy_balance_[currency]% - Get the balance of the player. (e.g. "1234.56")
+    %economy_balformat_[currency]% - Get the balance of the player and format it. (e.g. "$1,234.56")
+    %economy_display_[currency]% - Get the singular display name for the currency. (e.g. "Dollar")
+    %economy_pluraldisplay_[currency]% - Get the plural display name for the currency. (e.g. "Dollars")
+    %economy_symbol_[currency]% - Gets the symbol for the currency. (e.g. "$")
+(\[currency\] is optional, will use default currency if not specified.)
 #### Sound
-    %sound_{sound-id}_{volume}_{pitch}% - Plays the sound at the player's location
+    %sound_{sound-id}_{volume}_{pitch}% - Plays the sound at the player's location.
+    %sound_all_{sound-id}_{volume}_{pitch}% - Plays the sound to all players at their locations.

@@ -6,7 +6,7 @@ There are two primary ways to add an expansion to PlaceholderAPI. Because Placeh
 // you want to register listeners.
 @ConfigSerializable // Include this annotation if you want @Setting annotated fields filled by
 					// PlaceholderAPI's config.
-public class Example {
+public class Example { // The class to load placeholders from, if using load or loadAll, MUST be public.
 
 	PlaceholderService s; // Make sure you add PlaceholderAPI to your gradle/maven dependencies
 
@@ -59,6 +59,8 @@ public class Example {
 			ex.printStackTrace();
 		}
 	}
+
+	// Any method annotated with the @Placeholder annotation must also be public.
 
 	// Since the class is annotated with ConfigSerializable AND we called the
 	// load/loadAll method on it, this will be filled.

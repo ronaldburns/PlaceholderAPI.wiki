@@ -88,7 +88,7 @@ public class Example { // The class to load placeholders from, if using load or 
 		return source.getName();
 	}
 
-	@Placeholder(id = "constant")
+	@Placeholder(id = "constant") // Ids must be unique within their own relational or non-relational group.
 	public String constant() { // No parameters need to be specified.
 		return "Wahoo!";
 	}
@@ -103,7 +103,9 @@ public class Example { // The class to load placeholders from, if using load or 
 	}
 
 	@Placeholder(id = "msg")
-	@Relational
+	@Relational // This annotation means that it will use the rel_msg placeholder as the placeholder. No other 
+	            // guarantees are made, however relational and non-relational placeholder ids are stored separately, so it is possible 
+	            // to have msg as both a relational and a non-relational id.
 	public void relMsg(@Source CommandSource src, @Observer @Nullable MessageReceiver sendTo,
 			@Nullable @Token Text message) {
 		if (sendTo == null) {

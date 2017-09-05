@@ -1,32 +1,20 @@
-In the `PlaceholderService` class, there are many ways to parse placeholders, however it boils down to only a few main differences.
+In order to provide numerous different functions for placeholders, PlaceholderAPI provides a multitude of ways to parse placeholders.
+
+The `PlaceholderService` class provides a lot of methods, however most of them boil down to a few key methods that can be used for specific purposes.
 
 ```java
-1: Text replacePlaceholders(Player player, String text);
+1: fillPlaceholders(template, source, observer)
 
-2: Text replacePlaceholders(Player player, TextTemplate text);
+2: parse(placeholder, source, observer)
 
-3: String replacePlaceholdersLegacy(Player player, String text);
-
-4: Map<String, Object> fillPlaceholders(Player player, TextTemplate template);
+3: replacePlaceholders(template, source, observer)
 ```
-### Replace placeholders in a String
-This is the first major way to parse for placeholders. The service will consume the inputted String, convert it into a text template (by default it will parse `%...%` into the template, but open/close args can be specified), and then it will fill the arguments that it can.
 
-#### Optional arguments:
-- Open/Close args - if you don't want to use `%...%`, you can specify a character or several characters (if more than one character is specified, they are parsed as literal string parameters. For example, `%{` and `}%` will match against `%{...}%` only) to use as surrounding characters for the placeholders to parse.
-- Pattern - If you want to use your own regular expression pattern for matching variables, you can compile a pattern and provide it. I recommend providing a case-insensitive pattern that looks something like this: `[x]([^ xy]+)[y]` (Matches `x...y`). The space is useful to prevent compatibility issues, but not really necessary for use cases where other placeholder systems will not be parsing the string.
+### Fill
+This is the first way to parse placeholders. This method takes in a template, source and observer (and only template needs to be present) and outputs a map of placeholder keys to values. This map can be applied to the text template in order to fill its arguments. If an argument is not optional but PlaceholderAPI cannot fill it with a placeholder, it will instead be filled with "{key}", using the key of the argument and the open and close strings of the template.
 
-### Replace placeholders in a `TextTemplate`
-This is the second way to replace placeholders. This will populate the `TextTemplate` arguments and then apply them. Because `TextTemplate` already supports open/close args, you must specify them in the provided template. For the same reason, regular expression parsing is not needed due to the nature of `TextTemplate`s.
-#### Optional arguments:
-- Arguments - This allows you to provide your own arguments to the `TextTemplate`. PlaceholderAPI will use the provided arguments over its own arguments when building the template into a `Text`.
+### Parse
+This is the second way to parse placeholders, and contains several submethods. Three of these submethods involve using one placeholder, the other parses a list of placeholders. This method provides a way to directly obtain the value that a placeholder returns, rather than filling a template or parsing a long string into a text. This is beneficial because you can, for instance, use this in a script. You could parse `%statistic_deaths%` and it would return the numerical value instead of a string. 
 
-### Legacy placeholder replacing
-This is the third and least powerful method to replace placeholders. Because it returns a string, there is no support for text actions. 
-
-#### Optional arguments:
-- Open/Close args - if you don't want to use `%...%`, you can specify a character or several characters (if more than one character is specified, they are parsed as literal string parameters. For example, `%{` and `}%` will match against `%{...}%` only) to use as surrounding characters for the placeholders to parse.
-- Pattern - If you want to use your own regular expression pattern for matching variables, you can compile a pattern and provide it. I recommend providing a case-insensitive pattern that looks something like this: `[x]([^ xy]+)[y]` (Matches `x...y`). The space is useful to prevent compatibility issues, but not really necessary for use cases where other placeholder systems will not be parsing the string.
-
-### Filling placeholders
-This is the fourth way to replace placeholders. If you want your plugin to have final say in what goes into the `TextTemplate` rather than letting PlaceholderAPI handle it, you can have PlaceholderAPI return what it would fill the template with instead. This allows you to modify what PlaceholderAPI would put into the template as well, in case you need to.
+### Replace
+This is the third and final way to parse placeholders. This method contains numerous submethods which are helpful in reducing argument count. This method takes in a String, Text or TextTemplate and replaces the arguments in it with the parsed placeholder values, then returns it as a Text object. Using this is identical to calling fill and then building it into a text using the returned map, however this can also take in a String or Text, which is useful for parsing chat messages, config files or commands as well. 
